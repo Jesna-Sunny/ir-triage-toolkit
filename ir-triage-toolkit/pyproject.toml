@@ -1,0 +1,29 @@
+[project]
+name = "ir-triage-toolkit"
+version = "1.0.0"
+description = "Incident response automation: correlate cloud, identity and endpoint logs, map to MITRE ATT&CK, collect evidence and draft handover reports."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+ir = "ir_toolkit.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
